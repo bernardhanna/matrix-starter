@@ -15,7 +15,7 @@
 | [1. New projects (Git + Plesk)](1-using-matrix-starter-for-new-projects-git-plesk-workflow.md) | Create a project repo from the starter, wire Plesk, first deploy |
 | [2. Local setup & build tools](2-local-setup-and-build-tools.md) | Clone, Composer/npm, `.env`, `npm run dev` / `build`, `flexi:install` |
 | [3. Daily development flow](3-daily-flow-for-development.md) | Branches, PRs, rebase, checklist |
-| [4. flexi-install & environment](4-flexi-install-and-environment.md) | Bootstrap script, plugins, Password Protected, WP Mail SMTP, `.env` reference |
+| [4. flexi-install & environment](4-flexi-install-and-environment.md) | Bootstrap script, plugins, staging password, WP Mail SMTP, `.env` reference |
 | [5. Tests & quality checks](Tests.md) | Playwright, a11y, Lighthouse, link checker |
 
 > **Publishing to GitHub:** Copy each file’s body into the matching page at https://github.com/bernardhanna/matrix-starter/wiki/ (GitHub wiki titles/slugs may differ slightly from filenames here).

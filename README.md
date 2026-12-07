@@ -110,7 +110,8 @@ Ensure you have the following installed on your system:
    This bootstrap script will:
 
    * Clone **Matrix Component Importer**, **Matrix Sitemap Generator**, and **[Matrix Content Gathering](https://github.com/bernardhanna/matrix-content-gathering)** (client content form + flexi CSV import/export)
-   * Install common plugins from WordPress.org (Classic Editor, Duplicate Page, Password Protected, Prevent Browser Caching, Rank Math SEO, WP Mail SMTP)
+   * Install common plugins from WordPress.org (Duplicate Page, Prevent Browser Caching, Rank Math SEO, UpdraftPlus, WP Mail SMTP)
+   * Classic editing and the staging password (`matrix`, off on local) are built into the theme under **Theme Options → Staging Gate**
    * Attempt to **activate** the theme and all plugins (best-effort if the DB is reachable)
 
    After install:

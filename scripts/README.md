@@ -23,21 +23,9 @@ One-shot setup for a **new Matrix Starter site** (Local, staging, or similar). I
 | 2 | **Clones** private Matrix plugins from GitHub into `wp-content/plugins/` (skips if folder already exists) |
 | 3 | **Installs** common plugins from WordPress.org via WP-CLI |
 | 4 | **Activates** the active theme directory + all plugins (when WP-CLI can reach the database) |
-| 5 | **Configures Password Protected** for local/staging (see below) |
+| 5 | Configures WP Mail SMTP when `.env` has a Google client secret |
 
-### Password Protected (auto-configured)
-
-When the database is reachable, the script applies these defaults:
-
-| Setting | Value |
-|---------|--------|
-| Whole-site protection | **On** |
-| Allow administrators | **On** (logged-in admins skip the gate) |
-| Remember me | **On** |
-| Remember for | **21 days** |
-| Password | `matrix` + current year (e.g. `matrix2026`) — set in the script; staging/crawler gate only |
-
-Optional override in `.env`: `MATRIX_SITE_PASSWORD=matrix2026`
+Classic editing and the staging login are in the theme, not plugins. The username and password both default to `matrix`. The login is off on localhost / `*.local` / `*.test`, and is edited under **Theme Options → Staging Gate**.
 
 ### WP Mail SMTP (auto-configured when `.env` is filled in)
 
@@ -74,11 +62,10 @@ MATRIX_SMTP_GOOGLE_CLIENT_SECRET=your-secret-here
 
 | Slug | Plugin |
 |------|--------|
-| `classic-editor` | Classic Editor (WordPress Contributors) |
 | `duplicate-page` | Duplicate Page (mndpsingh287) |
-| `password-protected` | Password Protected |
 | `prevent-browser-caching` | Prevent Browser Caching (Kostya Tereshchuk) |
 | `seo-by-rank-math` | Rank Math SEO |
+| `updraftplus` | UpdraftPlus (latest from WordPress.org) |
 | `wp-mail-smtp` | WP Mail SMTP |
 
 Packagist ([wpackagist.org](https://wpackagist.org)) can install WP plugins with Composer, but this project uses **WP-CLI** from the install script — no extra Composer wiring needed.

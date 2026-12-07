@@ -24,8 +24,7 @@ Run from the **theme root**. Site must be **Running** in Local.
 | 2 | Clone Matrix GitHub plugins (skip if folder exists) |
 | 3 | Install WordPress.org plugins via WP-CLI |
 | 4 | Activate theme + plugins |
-| 5 | Configure Password Protected |
-| 6 | Configure WP Mail SMTP (if secret in `.env`) |
+| 5 | Configure WP Mail SMTP (if secret in `.env`) |
 
 **Does not:** `npm run build`, ACF Pro, OAuth “Authorize” click in wp-admin.
 
@@ -43,28 +42,9 @@ Run from the **theme root**. Site must be **Running** in Local.
 
 ### WordPress.org
 
-Classic Editor, Duplicate Page, Password Protected, Prevent Browser Caching, Rank Math SEO, WP Mail SMTP.
+Duplicate Page, Prevent Browser Caching, Rank Math SEO, UpdraftPlus, WP Mail SMTP.
 
----
-
-## Password Protected (staging)
-
-Applied automatically when the database is reachable:
-
-| Setting | Value |
-|---------|--------|
-| Site lock | On |
-| Allow administrators | On |
-| Remember me | On (21 days) |
-| Password | `matrix` + current year (e.g. `matrix2026`) |
-
-Set in the install script — **not a secret**; blocks crawlers on staging/local.
-
-Optional override in `.env`:
-
-```dotenv
-MATRIX_SITE_PASSWORD=matrix2026
-```
+Classic editing is in the theme. The staging login is **Theme Options → Staging Gate** (username `matrix`, password `matrix`). It stays off on localhost and Local (`*.local`, `*.test`) and is on for other hosts until you turn it off on the live site. Silktide uses that HTTP login.
 
 ---
 

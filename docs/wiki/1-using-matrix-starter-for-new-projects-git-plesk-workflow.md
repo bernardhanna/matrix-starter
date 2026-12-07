@@ -64,7 +64,7 @@ Do not commit secrets (`.env`, API keys). Commit `.env.example` only.
 5. On the server, install **ACF Pro** and any licensed plugins outside Git.
 6. Run `wp` commands or wp-admin once to activate theme/plugins if not deployed via CI.
 
-**Staging:** flexi-install sets **Password Protected** with password `matrix` + current year (e.g. `matrix2026`). Logged-in administrators bypass the gate. This is for crawlers/staging only, not high-security auth.
+**Staging:** the theme asks for HTTP login (username `matrix`, password `matrix`). It stays off on localhost and Local. Logged-in users are not asked on the front end. Change it under **Theme Options → Staging Gate**, and turn it off on the live site. Silktide stores that same username and password.
 
 ---
 
@@ -77,7 +77,7 @@ Do not commit secrets (`.env`, API keys). Commit `.env.example` only.
 - [ ] `flexi-install` run once on staging (or plugins installed manually)
 - [ ] WP Mail SMTP authorized (Google OAuth in wp-admin)
 - [ ] Rank Math / sitemap / content-gathering URLs checked
-- [ ] Staging password documented for the team (`matrix2026` style)
+- [ ] Staging password checked under Theme Options → Staging Gate (default `matrix`)
 
 ---
 

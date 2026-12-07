@@ -11,29 +11,37 @@
  * - Safe checkout tweaks without breaking Woo JS
  */
 
-// 1) Admin notice: toggle ON but Woo not active
-add_action('admin_notices', function () {
-    if (
-        function_exists('get_field') &&
-        get_field('enable_woocommerce', 'option') &&
-        ! class_exists('WooCommerce') &&
-        current_user_can('install_plugins')
-    ) {
-        $install_url = esc_url(wp_nonce_url(
-            self_admin_url('update.php?action=install-plugin&plugin=woocommerce'),
-            'install-plugin_woocommerce'
-        ));
-        echo '<div class="notice notice-warning is-dismissible"><p>';
-        printf(
-            esc_html__('WooCommerce support is enabled in Theme Options, but WooCommerce isn’t active. %s.', 'matrix-starter'),
-            '<a href="' . $install_url . '">' . esc_html__('Install & Activate WooCommerce', 'matrix-starter') . '</a>'
-        );
-        echo '</p></div>';
-    }
-});
+// get_field() during theme load runs before init and triggers the
+// "textdomain too early" and "ACF not initialized" notices.
+if (! defined('MATRIX_STARTER_WOO_BOOTED')) {
+    add_action('admin_notices', function () {
+        if (
+            function_exists('get_field') &&
+            get_field('enable_woocommerce', 'option') &&
+            ! class_exists('WooCommerce') &&
+            current_user_can('install_plugins')
+        ) {
+            $install_url = esc_url(wp_nonce_url(
+                self_admin_url('update.php?action=install-plugin&plugin=woocommerce'),
+                'install-plugin_woocommerce'
+            ));
+            echo '<div class="notice notice-warning is-dismissible"><p>';
+            printf(
+                esc_html__('WooCommerce support is enabled in Theme Options, but WooCommerce isn’t active. %s.', 'matrix-starter'),
+                '<a href="' . $install_url . '">' . esc_html__('Install & Activate WooCommerce', 'matrix-starter') . '</a>'
+            );
+            echo '</p></div>';
+        }
+    });
 
-// 2) Bail early if disabled or Woo missing
-if (! function_exists('get_field') || ! get_field('enable_woocommerce', 'option') || ! class_exists('WooCommerce')) {
+    add_action('acf/init', static function () {
+        if (! function_exists('get_field') || ! get_field('enable_woocommerce', 'option') || ! class_exists('WooCommerce')) {
+            return;
+        }
+
+        define('MATRIX_STARTER_WOO_BOOTED', true);
+        require __FILE__;
+    });
     return;
 }
 
