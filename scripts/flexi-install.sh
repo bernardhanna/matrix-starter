@@ -13,7 +13,8 @@
 #   2. Clones Matrix GitHub plugins into wp-content/plugins/ (if missing)
 #   3. Installs common plugins from WordPress.org via WP-CLI
 #   4. Activates theme + plugins when WP-CLI can reach the database
-#   5. Configures Password Protected for staging (site lock, matrixYEAR password)
+#   5. Configures WP Mail SMTP when a Google client secret is in .env
+#      (Classic editor and the staging password live in the theme.)
 #
 # CUSTOM PLUGINS (cloned)
 #   • matrix-component-importer — flexi/component import UI
@@ -142,52 +143,6 @@ ensure_wp_db_connection() {
   return 1
 }
 
-configure_password_protected() {
-  if ! command -v wp >/dev/null 2>&1; then
-    return 0
-  fi
-
-  set +e
-  run_wp_plugins plugin is-active password-protected >/dev/null 2>&1
-  local active=$?
-  set -e
-  if [ $active -ne 0 ]; then
-    echo "ℹ️ Password Protected not active — skipping site lock config."
-    return 0
-  fi
-
-  local year plain
-  year="$(date +%Y)"
-  # Staging/crawler gate only — default matrix2026-style password is fine in-repo.
-  plain="${MATRIX_SITE_PASSWORD:-matrix${year}}"
-
-  echo ""
-  echo "🔒 Password Protected (staging defaults)"
-  echo "   • Whole-site protection: enabled"
-  echo "   • Allow administrators: yes"
-  echo "   • Remember me: yes (21 days)"
-  echo "   • Password: ${plain}"
-
-  set +e
-  run_wp_plugins eval "
-\$plain = '${plain}';
-update_option( 'password_protected_status', 1 );
-update_option( 'password_protected_administrators', 1 );
-update_option( 'password_protected_remember_me', 1 );
-update_option( 'password_protected_remember_me_lifetime', 21 );
-update_option( 'password_protected_password', \$plain );
-echo 'ok';
-"
-  local cfg=$?
-  set -e
-
-  if [ $cfg -eq 0 ]; then
-    echo "✅ Password Protected saved."
-  else
-    echo "⚠️ Password Protected config failed — set manually under Settings → Password Protected."
-  fi
-}
-
 configure_wp_mail_smtp() {
   if ! command -v wp >/dev/null 2>&1; then
     return 0
@@ -307,11 +262,10 @@ CUSTOM_PLUGINS=(
 # WordPress.org slugs — installed via: wp plugin install <slug>
 # (Packagist/wpackagist is possible with Composer, but WP-CLI is simpler here.)
 PLUGINS_WP_ORG=(
-  "classic-editor"              # WordPress Contributors
   "duplicate-page"              # mndpsingh287
-  "password-protected"          # Password Protected
   "prevent-browser-caching"     # Kostya Tereshchuk
   "seo-by-rank-math"            # Rank Math SEO
+  "updraftplus"                 # UpdraftPlus (latest from WordPress.org)
   "wp-mail-smtp"                # WP Mail SMTP
 )
 
@@ -454,7 +408,6 @@ if [ "$CAN_ACTIVATE" != "no" ]; then
   fi
 
   if [ "$DB_OK" = "yes" ]; then
-    configure_password_protected
     configure_wp_mail_smtp
   fi
 
@@ -502,8 +455,5 @@ echo "    • Install + activate ACF Pro (required)"
 echo "    • npm run build  (theme assets)"
 echo "    • Tools → Content Gathering  (matrix-content-gathering)"
 echo "    • matrix-ci-admin-page  (component importer)"
-if command -v date >/dev/null 2>&1; then
-  echo ""
-  echo "  Staging password (Password Protected): matrix$(date +%Y)"
-fi
+echo "    • Theme Options → Staging Gate  (password defaults to matrix; off on local)"
 echo ""

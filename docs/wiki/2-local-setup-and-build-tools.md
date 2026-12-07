@@ -75,10 +75,11 @@ npm run flexi:install
 This script:
 
 - Clones Matrix plugins: **matrix-component-importer**, **matrix-sitemap-generator**, **matrix-content-gathering**
-- Installs from WordPress.org: Classic Editor, Duplicate Page, Password Protected, Prevent Browser Caching, Rank Math SEO, WP Mail SMTP
+- Installs from WordPress.org: Duplicate Page, Prevent Browser Caching, Rank Math SEO, UpdraftPlus, WP Mail SMTP
 - Activates theme + plugins (when WP-CLI can reach the DB)
-- Configures **Password Protected** (staging lock, password `matrix` + year, admins allowed)
 - Configures **WP Mail SMTP** when `MATRIX_SMTP_GOOGLE_CLIENT_SECRET` is set in `.env`
+
+Classic editing and the staging password (`matrix`, off on local) are part of the theme, under **Theme Options → Staging Gate**.
 
 **Does not:** run `npm run build`, install ACF Pro, or run `pace:*` content seeders.
 

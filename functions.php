@@ -91,6 +91,8 @@ add_action('acf/init', function () {
 /**
  * Other theme includes
  */
+require_once get_template_directory() . '/inc/classic-editor.php';
+require_once get_template_directory() . '/inc/staging-gate.php';
 require_once get_template_directory() . '/inc/login-customizations.php';
 require_once get_template_directory() . '/inc/pagination.php';
 require_once get_template_directory() . '/inc/woocommerce.php';
